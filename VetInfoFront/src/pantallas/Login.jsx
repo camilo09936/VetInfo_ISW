@@ -76,9 +76,13 @@ const Login = () => {
             localStorage.setItem("token", data.token);
             localStorage.setItem("nombreUsuario", `${data.usuario.nombre1} ${data.usuario.apellido1}`);
             localStorage.setItem("documentoUsuario", data.usuario.documento);
+
+            const nombre= `${data.usuario.nombre1} ${data.usuario.apellido1}`;
+            setError("");
+            alert(`¡Bienvenido/a, ${nombre}! Inicio de sesión exitoso.`);
             
             // Redirige al home tras login exitoso
-            navigate("/home");
+            //navigate("/home");
 
         } catch (error) {
             // Si hay error de red o el servidor no responde
